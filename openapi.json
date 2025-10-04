@@ -1,0 +1,664 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "SHOPAIASSIST Product Support API",
+        "description": "SHOPAIASSIST Product Support API skill",
+        "version": "0.1.0"
+    },
+    "paths": {
+        "/mlapi/actuator/health": {
+            "get": {
+                "summary": "Read Root",
+                "description": "Default endpoint to check if the API is running.",
+                "operationId": "read_root_mlapi_actuator_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/mlapi/product_details": {
+            "get": {
+                "summary": "Get Product Details",
+                "description": "Endpoint to get the product details.",
+                "operationId": "get_product_details_mlapi_product_details_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/mlapi/refresh_content": {
+            "get": {
+                "summary": "Refresh Content",
+                "description": "Endpoint to refresh the pickle files.",
+                "operationId": "refresh_content_mlapi_refresh_content_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/mlapi/refresh_status": {
+            "get": {
+                "summary": "Refresh Status",
+                "operationId": "refresh_status_mlapi_refresh_status_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/mlapi/entry_router": {
+            "post": {
+                "summary": "Entry Router",
+                "description": "Endpoint to route the user query to the appropriate skill.",
+                "operationId": "entry_router_mlapi_entry_router_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/QueryModel"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/mlapi/product_support": {
+            "post": {
+                "summary": "Product Support Ep",
+                "description": "Endpoint for product support skill.\n\nArgs:\n    req (QueryModel): The user query, chat history, chat_id, user_query_id, bot_resp_id and the products,.\n\nReturns:\n    StreamingResponse: A streaming response containing the AI-generated answer, retrieved URLs, and self-evaluation result.",
+                "operationId": "product_support_ep_mlapi_product_support_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/QueryModel"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/mlapi/support_case": {
+            "post": {
+                "summary": "Create Support Case",
+                "description": "Endpoint to create support case in SalesForce\n\nArgs:\n    req (SupportCaseModel): Details for creating the ticket\n\nReturns:\n    SupportCaseResponse: Ticket id and code",
+                "operationId": "create_support_case_mlapi_support_case_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SupportCaseModel"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SupportCaseResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/mlapi/feedback": {
+            "post": {
+                "summary": "Feedback",
+                "description": "Endpoint to provide feedback.\n\nArgs:\n    req (FeedbackModel): The feedback_symbol, comments, chat_id, user_query_id, bot_resp_id.\n\nReturns:\n    StreamingResponse: A streaming response of Feedback is recieved",
+                "operationId": "feedback_mlapi_feedback_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FeedbackModel"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "FeedbackModel": {
+                "properties": {
+                    "feedback_symbol": {
+                        "type": "string",
+                        "title": "Feedback Symbol"
+                    },
+                    "chat_id": {
+                        "type": "string",
+                        "title": "Chat Id"
+                    },
+                    "user_query": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "User Query",
+                        "default": "None"
+                    },
+                    "ai_message": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Ai Message",
+                        "default": "None"
+                    },
+                    "tenant_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Tenant Id",
+                        "default": "unknown"
+                    },
+                    "comments": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Comments"
+                    },
+                    "user_query_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "User Query Id"
+                    },
+                    "bot_resp_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Bot Resp Id"
+                    },
+                    "feedback_date": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Feedback Date"
+                    },
+                    "email_address": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Email Address"
+                    },
+                    "chat_duration": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Chat Duration"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "feedback_symbol",
+                    "chat_id"
+                ],
+                "title": "FeedbackModel",
+                "description": "Represents the feedback model.\n\nAttributes:\n    feedback_symbol (str): The feedback (Positive or Negative).\n    chat_id (str): The chat id.\n    user_query (str): User's message\n    ai_message (str): The bot's response to the user query.\n    comments (str): The feedback message.\n    user_query_id (str): The user query id.\n    bot_resp_id (str): The bot response id.\n    feedback_date (str): The feedback date.\n    tenant_id (str): The tenant id.\n    email_address (str): The email address of the user.\n    chat_duration (int): The chat duration."
+            },
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "SearchScope": {
+                "type": "string",
+                "enum": [
+                    "document_only",
+                    "kb_only",
+                    "document_and_kb",
+                    "whole_document"
+                ],
+                "title": "SearchScope",
+                "description": "Defines the scope of search for knowledge retrieval.\n\nThis enum specifies where to search for information when responding to user queries.\n\nAttributes:\n    DOCUMENT_ONLY: Search only within the specified document.\n    KB_ONLY: Search only within the knowledge base.\n    DOCUMENT_AND_KB: Search both within the specified document and the knowledge base."
+            },
+            "QueryModel": {
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "title": "Query"
+                    },
+                    "chat_history": {
+                        "items": {
+                            "type": "object"
+                        },
+                        "type": "array",
+                        "title": "Chat History",
+                        "default": []
+                    },
+                    "product_line": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "string"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Product Line"
+                    },
+                    "products": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "string"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Products"
+                    },
+                    "product_entry": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Product Entry"
+                    },
+                    "email_address": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Email Address",
+                        "default": [
+                            null
+                        ]
+                    },
+                    "user_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "User Id"
+                    },
+                    "internal": {
+                        "type": "boolean",
+                        "title": "Internal",
+                        "default": false
+                    },
+                    "sources": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Sources",
+                        "default": [
+                            "AEM",
+                            "webpage",
+                            "pdf"
+                        ]
+                    },
+                    "chat_id": {
+                        "type": "string",
+                        "title": "Chat Id"
+                    },
+                    "user_query_id": {
+                        "type": "string",
+                        "title": "User Query Id"
+                    },
+                    "bot_resp_id": {
+                        "type": "string",
+                        "title": "Bot Resp Id"
+                    },
+                    "tenant_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Tenant Id",
+                        "default": "unknown"
+                    },
+                    "document_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Document Id"
+                    },
+                    "search_scope": {
+                        "$ref": "#/components/schemas/SearchScope",
+                        "default": "kb_only"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "query",
+                    "products"
+                ],
+                "title": "QueryModel",
+                "description": "Represents a query model.\n\nAttributes:\n    query (str): The user query.\n    chat_history (List[Dict]): The chat history.\n    product_line (Union[List[str], str, None]): The product line(s).\n    products (Union[List[str], None]): The list of the products that the query is related to. If not None, `product_line` is ignored.\n    internal (bool): Indicates if the query is asked by an internal user.\n    sources (List[str]): The sources to search for the content\n    chat_id (str): The chat id.\n    user_query_id (str): The user query id.\n    bot_resp_id (str): The bot response id."
+            },
+            "SupportCaseModel": {
+                "properties": {
+                    "segment": {
+                        "type": "string",
+                        "title": "Segment",
+                        "default": "SHOPAIASSIST"
+                    },
+                    "source": {
+                        "type": "string",
+                        "title": "Source",
+                        "default": "ESHOPIMARTSHOPAIASSIST"
+                    },
+                    "company_id": {
+                        "type": "string",
+                        "title": "Company Id",
+                        "default": "TA78"
+                    },
+                    "business_unit": {
+                        "type": "string",
+                        "title": "Business Unit",
+                        "default": "TAXPROFESSIONAL"
+                    },
+                    "operation": {
+                        "type": "string",
+                        "title": "Operation",
+                        "default": "CREATECASE"
+                    },
+                    "reason_id": {
+                        "type": "string",
+                        "title": "Reason Id",
+                        "default": "SHOPAIASSISTREASON01"
+                    },
+                    "language": {
+                        "type": "string",
+                        "title": "Language",
+                        "default": "en-us"
+                    },
+                    "currentform_url": {
+                        "type": "string",
+                        "title": "Currentform Url",
+                        "default": "SHOPAIASSIST"
+                    },
+                    "contact_id": {
+                        "type": "string",
+                        "title": "Contact Id",
+                        "default": "ESHOPIMARTSHOPAIASSIST"
+                    },
+                    "firm_id": {
+                        "type": "string",
+                        "title": "Firm Id"
+                    },
+                    "product": {
+                        "type": "string",
+                        "title": "Product"
+                    },
+                    "contact_first_name": {
+                        "type": "string",
+                        "title": "Contact First Name"
+                    },
+                    "contact_last_name": {
+                        "type": "string",
+                        "title": "Contact Last Name"
+                    },
+                    "contact_email": {
+                        "type": "string",
+                        "title": "Contact Email"
+                    },
+                    "case_subject": {
+                        "type": "string",
+                        "title": "Case Subject"
+                    },
+                    "case_description": {
+                        "type": "string",
+                        "title": "Case Description"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "firm_id",
+                    "product",
+                    "contact_first_name",
+                    "contact_last_name",
+                    "contact_email",
+                    "case_subject",
+                    "case_description"
+                ],
+                "title": "SupportCaseModel",
+                "description": "Represents the Salesforce support ticket model.\n\nAttributes:\n    segment             (str): The source product for which the support case is for.    Allowed value - SHOPAIASSIST\n    source              (str): Related to the segment.                                  Allowed value - ESHOPIMARTSHOPAIASSIST\n    company_id          (str): Company identifier used for Boomi/Salesforce access?     Allowed value - TA78\n    business_unit       (str): Represents the business unit in Salesforce.              Allowed value - TAXPROFESSIONAL\n    operation           (str): The type of api operation.                               Allowed value - CREATECASE\n    reason_id           (str): The reason for the support ticket create.                Allowed value - SHOPAIASSISTREASON01\n    language            (str): ISO Language code.                                       Allowed value - en-us\n    currentform_url     (str): Represents a link to the UI form. Not used now.          Allowed value - SHOPAIASSIST\n    contact_id          (str): A Salesforce contact id.                                 Allowed value - ESHOPIMARTSHOPAIASSIST\n    firm_id             (str): The PAN Number/Firm ID that represents customer's firm   User based\n    product             (str): The product for which the support case is for.           User based\n    contact_first_name  (str): The first name of the logged on user.                    User based\n    contact_last_name   (str): The last name of the logged on user.                     User based\n    contact_email       (str): Email address of the logged on user.                     User based\n    case_subject        (str): The subject of the support case.                         Used based\n    case_description    (str): The description/details for the support case.            User based"
+            },
+            "SupportCaseResponse": {
+                "properties": {
+                    "salesforce_ticket_code": {
+                        "type": "string",
+                        "title": "Salesforce Ticket Code"
+                    },
+                    "salesforce_ticket_id": {
+                        "type": "string",
+                        "title": "Salesforce Ticket Id"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "salesforce_ticket_code",
+                    "salesforce_ticket_id"
+                ],
+                "title": "SupportCaseResponse",
+                "description": "Represents the response model for the Salesforce support ticket.\n\nAttributes:\n    code (str): The ticket code.\n    id (str): The ticket id."
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            }
+        }
+    }
+}
