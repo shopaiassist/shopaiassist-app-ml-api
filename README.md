@@ -33,9 +33,9 @@ This API is built using FastAPI. It is a RESTful API that provides the following
                         "Events",
                         "Calendar",
                         "API Administration",
-                        "Indirect Tax Determination - Enterprise Cloud",
+                        "Determination - Enterprise Cloud",
                         "Overall Platform Help",
-                        "General Indirect Tax Help"], // If this is None, then the product line(s) will be used.
+                        "General Help"], // If this is None, then the product line(s) will be used.
             "internal": true,
             "sources": ["AEM"]
         }
